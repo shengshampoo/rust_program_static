@@ -13,7 +13,7 @@ source $HOME/.cargo/env && rustup target add aarch64-linux-android
 
 curl -LO https://dl.google.com/android/repository/android-ndk-r30-linux.zip && unzip android-ndk-r30-linux.zip
 
-mv /usr/bin/cc /usr/bin/cc.old
+# mv /usr/bin/cc /usr/bin/cc.old
 ln -sf /android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/clang /usr/bin/cc
 export CC="/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android23-clang"
 export CXX="/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android23-clang++"
