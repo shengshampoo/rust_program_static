@@ -13,25 +13,27 @@ source $HOME/.cargo/env && rustup target add aarch64-linux-android
 
 curl -LO https://dl.google.com/android/repository/android-ndk-r30-linux.zip && unzip android-ndk-r30-linux.zip
 
-# mv /usr/bin/cc /usr/bin/cc.old
-ln -sf /android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/clang /usr/bin/cc
-export CC="/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android23-clang"
-export CXX="/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android23-clang++"
-export AR="/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ar"
-export AS=$CC
-export LD="/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/ld"
-export RANLIB="/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ranlib"
-export STRIP="/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip"
-export PATH=/android-ndk-r30/toolchains/llvm/prebuilt/linux-x86_64/bin/:$PATH
 export ANDROID_NDK_HOME="/android-ndk-r30"
 export ANDROID_NDK="/android-ndk-r30"
 export ANDROID_NDK_ROOT="/android-ndk-r30"
+export NDK_TOOLCHAIN=$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin
+export TARGET=aarch64-linux-android
+export API=24
+
+export CC_aarch64_linux_android=$NDK_TOOLCHAIN/${TARGET}${API}-clang
+export CXX_aarch64_linux_android=$NDK_TOOLCHAIN/${TARGET}${API}-clang++
+export AR_aarch64_linux_android=$NDK_TOOLCHAIN/llvm-ar
+export AS_aarch64_linux_android=$CC_aarch64_linux_android
+export LD_aarch64_linux_android=$NDK_TOOLCHAIN/ld
+export RANLIB_aarch64_linux_android=$NDK_TOOLCHAIN//llvm-ranlib
+export STRIP_aarch64_linux_android=$NDK_TOOLCHAIN//llvm-strip
+export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$NDK_TOOLCHAIN/${TARGET}${API}-clang
 
 # dufs
 cd $WORKSPACE
 git clone https://github.com/sigoden/dufs
 cd dufs
-RUSTFLAGS="-C target-feature=+crt-static -C linker=/android-ndk-r30/toolchains/llvm/prebuilt/linux-$(uname -m)/bin/aarch64-linux-android23-clang -C strip=symbols -C opt-level=s" cargo build --target aarch64-linux-android --release
+RUSTFLAGS="-C target-feature=+crt-static -C linker=$CC_aarch64_linux_android -C strip=symbols -C opt-level=s" cargo build --target aarch64-linux-android --release
 cd ./target/aarch64-linux-android/release/
 tar vcJf ./dufs.tar.xz dufs
 mv ./dufs.tar.xz /work/artifact/
