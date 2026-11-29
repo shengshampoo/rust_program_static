@@ -20,6 +20,9 @@ export NDK_TOOLCHAIN=$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin
 export TARGET=aarch64-linux-android
 export API=24
 
+export HOST_CC=$NDK_TOOLCHAIN/clang
+export HOST_CXX=$NDK_TOOLCHAIN//clang++
+
 export CC_aarch64_linux_android=$NDK_TOOLCHAIN/${TARGET}${API}-clang
 export CXX_aarch64_linux_android=$NDK_TOOLCHAIN/${TARGET}${API}-clang++
 export AR_aarch64_linux_android=$NDK_TOOLCHAIN/llvm-ar
