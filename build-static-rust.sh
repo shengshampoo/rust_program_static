@@ -185,7 +185,7 @@ cd $WORKSPACE
 git clone https://github.com/rosenpass/rosenpass
 cd rosenpass
 RUSTFLAGS="-C target-feature=+crt-static -C linker=clang -C strip=symbols -C opt-level=s"
-cargo build --target ${HOST_ARCH}-chimera-linux-musl --release
+cargo build --target ${HOST_ARCH}-chimera-linux-musl --release --features rp
 cd ./target/${HOST_ARCH}-chimera-linux-musl/release/
 tar vcJf ./rosenpass.tar.xz rosenpass rp
 mv ./rosenpass.tar.xz /work/artifact/
