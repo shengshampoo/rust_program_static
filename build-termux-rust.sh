@@ -32,7 +32,7 @@ export ANDROID_NDK_ROOT="/android-ndk-r30"
 cd $WORKSPACE
 git clone https://github.com/sigoden/dufs
 cd dufs
-RUSTFLAGS="-C target-feature=+crt-static -C linker=$CC_aarch64_linux_android -C strip=symbols -C opt-level=s" cargo build --target aarch64-linux-android --release
+RUSTFLAGS="-C target-feature=+crt-static -C linker=/usr/bin/cc -C strip=symbols -C opt-level=s" cargo build --target aarch64-linux-android --release
 cd ./target/aarch64-linux-android/release/
 tar vcJf ./dufs.tar.xz dufs
 mv ./dufs.tar.xz /work/artifact/
