@@ -11,7 +11,8 @@ mkdir -p /work/artifact
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --profile minimal --default-toolchain stable -y
 source $HOME/.cargo/env && rustup target add aarch64-linux-android
 
-curl -LO https://dl.google.com/android/repository/android-ndk-r30-linux.zip && unzip android-ndk-r30-linux.zip
+# https://github.com/HomuHomu833/android-ndk-custom
+curl -sL "https://github.com/HomuHomu833/android-ndk-custom/releases/download/r30/android-ndk-r30-$(uname -m)-linux-musl.tar.xz" | tar x --xz
 
 export ANDROID_NDK_HOME="/android-ndk-r30"
 export ANDROID_NDK="/android-ndk-r30"
