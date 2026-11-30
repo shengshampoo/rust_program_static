@@ -6,7 +6,7 @@ RUN apk upgrade
 # required Rustup compile
 RUN apk add --no-cache \
   git curl libstdc++ cmake bash make tar xz \
-  clang23 clang23-static clang23-dev llvm23
+  clang23 clang23-static clang23-dev llvm23 build-base gcc libgcc glibc-dev
   
 
 ENV XZ_OPT=-e9
