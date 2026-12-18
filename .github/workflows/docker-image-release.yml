@@ -166,15 +166,6 @@ jobs:
         overwrite: true
         body: "Fully static rust binary using alpine linux docker containers."
 
-    - name: Upload binaries to release - boringtun
-      uses: svenstaro/upload-release-action@v2
-      with:
-        file: ./boringtun.tar.xz
-        asset_name: boringtun-${{ runner.os }}-${{ runner.arch }}.tar.xz
-        tag: refs/tags/continuous
-        overwrite: true
-        body: "Fully static rust binary using alpine linux docker containers."
-
     - name: Upload binaries to release - gotatun
       uses: svenstaro/upload-release-action@v2
       with:
