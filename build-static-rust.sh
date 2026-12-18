@@ -160,17 +160,6 @@ cd ./target/${HOST_ARCH}-chimera-linux-musl/release/
 tar vcJf ./gix.tar.xz gix ein
 mv ./gix.tar.xz /work/artifact/
 
-# boringtun
-cd $WORKSPACE
-#git clone https://github.com/cloudflare/boringtun
-git clone https://github.com/DefGuard/boringtun
-cd boringtun
-RUSTFLAGS="-C target-feature=+crt-static -C linker=clang -C strip=symbols -C opt-level=s"
-cargo build --target ${HOST_ARCH}-chimera-linux-musl --release
-cd ./target/${HOST_ARCH}-chimera-linux-musl/release/
-tar vcJf ./boringtun.tar.xz boringtun-cli
-mv ./boringtun.tar.xz /work/artifact/
-
 # gotatun
 cd $WORKSPACE
 git clone https://github.com/mullvad/gotatun
