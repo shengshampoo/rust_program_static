@@ -100,11 +100,6 @@ jobs:
       with:
         name: gix-${{ matrix.os }}        
         path: ./gix.tar.xz  
-    - name: Upload static program - boringtun
-      uses: actions/upload-artifact@v4
-      with:
-        name: boringtun-${{ matrix.os }}        
-        path: ./boringtun.tar.xz
     - name: Upload static program - gotatun
       uses: actions/upload-artifact@v4
       with:
