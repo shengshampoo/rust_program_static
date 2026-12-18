@@ -8,7 +8,7 @@ RUN apk add --no-cache \
     linux-headers musl-devel musl-devel-static \
     git curl cmake gmake bash \
     zlib-ng-compat-devel zlib-ng-compat-devel-static \
-    openssl3-devel openssl3-devel-static \
+    openssl4-devel openssl4-devel-static \
     clang clang-devel clang-devel-static libunwind-devel libunwind-devel-static \
     libatomic-chimera-devel libatomic-chimera-devel-static \
     libarchive-progs libgcc-chimera cargo rust rust-src rust-std
